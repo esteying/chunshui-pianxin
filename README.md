@@ -1,6 +1,6 @@
 # 春水偏心
 
-**古风百合　·　江湖长篇　·　完结**　　六卷一百五十章，另有番外四篇。正文与番外共 61.1 万字。
+**古风百合　·　江湖长篇　·　完结**　　六卷一百五十章，另有番外四篇。正文与番外共 61.0 万字。
 
 [在线阅读](https://esteying.github.io/chunshui-pianxin/)　·　[直达第一章](https://esteying.github.io/chunshui-pianxin/#1)　·　[分章原文](目录.md)　·　[离线网页](docs/index.html)　·　[EPUB](downloads/春水偏心.epub)　·　[纯文本](downloads/春水偏心.txt)
 
