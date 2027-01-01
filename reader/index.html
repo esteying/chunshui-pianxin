@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="rice">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f0">
+<title>春水偏心 · 回风书舍</title>
+<meta name="description" content="游春山头一回进庙讨债，有件事拿不定主意。要不要买香呢？一部关于江湖、输赢与偏爱的古风百合长篇。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23993225'/%3E%3Cpath d='M4 30Q16 24 34 29M19 4Q14 14 10 24L19 22ZM23 9L23 22L32 24Z' fill='%23fcf4de' stroke='%23fcf4de' stroke-width='2'/%3E%3C/svg%3E">
+<!--{{FONTLICENSE}}-->
+<style>{{STYLE}}</style>
+</head>
+<body>
+<svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="boat" viewBox="0 0 60 42"><path d="M5 29Q10 34 16 34H42Q48 34 56 26Q36 31 5 29M29 2L29 26H10Q24 17 29 2M33 7Q36 19 47 25L33 24Z" fill="currentColor" stroke="none"/><path d="M2 39Q16 36 31 39T57 38" stroke-width="1.5"/><circle cx="45" cy="8" r="5" stroke="none" fill="var(--red)"/></symbol>
+<symbol id="toc" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.6M3 12h.6M3 18h.6"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-4.8L5 21Z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16.4 16.4 5 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.1A9.2 9.2 0 0 1 10 3.1a9 9 0 1 0 10.9 11Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M18 6l2-2M6 18l-2 2"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V5M5 12l7-7 7 7M4 2h16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="sort" viewBox="0 0 24 24"><path d="M3 5h10M3 12h7M3 19h4M17 4v16m-4-4 4 4 4-4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="flower" viewBox="-20 -20 40 40"><path d="M-1 0C-25 -14 1 -23 0 -3C10 -25 25 -6 3 -1C25 -1 13 22 2 3C7 27 -16 17 -2 2C-20 15 -24 -9 -1 0" stroke="none" fill="currentColor"/><circle r="2.2" fill="var(--bg)" stroke="none"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M4 6h5M13 6h7M4 12h10M18 12h2M4 18h2M10 18h10"/><circle cx="11" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+</svg>
+<header id="header">
+<div class="row bar">
+<button id="brand" data-do="home" aria-label="返回书页"><svg aria-hidden="true"><use href="#boat"/></svg><span>回风书舍</span></button>
+<button id="running" data-do="toc"></button>
+<nav id="nav" aria-label="阅读工具"></nav>
+</div>
+<div id="track"><div id="meter"></div></div>
+</header>
+<main id="home" class="row" hidden>
+<section id="jacket">
+<img src="{{COVER}}" alt="一叶扁舟上，游春山将红山茶递向殷灯。">
+<div class="covercopy">
+<div class="category">古风百合 <b>·</b> 江湖长篇</div>
+<h1>春水偏心</h1>
+<p>游春山靠替人输掉比武，挣了七年的钱。<br class="wide">头一个赖她账的，是个神仙。</p>
+<div class="actions"><button class="primary" id="start" data-do="resume"></button><button class="soft" data-do="list"><svg><use href="#toc"/></svg> 目录</button></div>
+<div id="last"></div>
+</div>
+</section>
+<section id="catalogue" aria-label="全书目录">
+<div class="headline"><h2>全书目录</h2><div id="stats"></div><button class="lite" id="order" data-do="order"></button></div>
+<div id="index"></div>
+</section>
+<footer><svg class="boat"><use href="#boat"/></svg>回风书舍</footer>
+</main>
+<main id="reading" hidden>
+<article id="chapter">
+<div id="chHead"></div>
+<div id="text"></div>
+<div id="ending"></div>
+</article>
+<nav id="bottom" aria-label="切换章节"></nav>
+<div id="tailnote"></div>
+<button id="gotoTop" class="float" data-do="up" title="回到章首" aria-label="回到章首"><svg><use href="#up"/></svg></button>
+</main>
+<dialog id="drawer" aria-labelledby="dialogTitle">
+<div class="dialogHeader"><h2 id="dialogTitle"></h2><button class="lite" aria-label="关闭" data-do="close"><svg><use href="#close"/></svg></button></div>
+<div id="tools"></div>
+<div id="panel"></div>
+</dialog>
+<div id="notice" role="status"></div>
+<script type="application/json" id="novel">{{BOOK}}</script>
+<script>{{SCRIPT}}</script>
+</body></html>

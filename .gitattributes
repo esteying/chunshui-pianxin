@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.epub binary
+*.woff binary
+*.webp binary
+*.jpg binary
+downloads/*.txt -text
+docs/index.html -diff
