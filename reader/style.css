@@ -241,3 +241,100 @@ body{background:white;color:black}
 .covercopy p{font-size:clamp(12px,3.6vw,15px)}
 .actions{top:clamp(345px,90vw,466px)}
 }
+
+/* The scrolling view remains the default. The alternate page surface is one
+   viewport high, with independent top and bottom safe areas. */
+.folioOnly{display:none}
+#nav .swapMode,#folioHead .swapMode{color:var(--jade);font-size:14px;gap:5px}
+#nav .swapMode svg{width:18px;height:18px}
+#nav .swapMode span{display:inline}
+#drawer[data-kind=menu]::backdrop{backdrop-filter:none;background:rgba(18,24,22,.25)}
+#drawer[data-kind=menu] .dialogHeader{margin-bottom:8px}
+#drawer[data-kind=menu] h2{font-size:18px;letter-spacing:.035em}
+#panel .modeOpt{margin:3px 0 19px}
+.modeOpt .opt{padding:0 18px}
+.menuLine{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px;margin-bottom:5px}
+#jumpLabel{color:var(--red);font-size:13px;font-variant-numeric:tabular-nums}
+#jump{max-width:100%;min-width:60px;height:42px;accent-color:var(--jade);margin:0;flex:1;cursor:pointer}
+#skip{display:flex;align-items:center;gap:15px}
+#skip button{white-space:nowrap;min-height:44px;font-size:14px}
+#quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--stroke);margin:11px -4px 0;padding-top:13px}
+#quick button{flex-direction:column;gap:5px;min-height:58px;font-size:13px}
+#quick svg{height:21px;width:21px}
+@media(max-width:980px){
+#nav .swapMode svg{display:none}
+#nav .swapMode span{font-size:13px;border:1px solid var(--stroke);line-height:1.65;padding:1px 7px;border-radius:5px}
+#nav .swapMode{width:auto}
+}
+@media(max-width:470px){
+[data-reader] #nav{gap:3px}
+[data-reader] .bar{gap:7px}
+[data-reader] #nav .swapMode{margin-right:3px}
+#panel .modeOpt .opt{padding-inline:10px}
+}
+@media(max-width:365px){
+[data-reader] #nav{gap:0}
+[data-reader] #running{font-size:11px}
+#running span{display:none}
+[data-reader] .bar{gap:3px}
+#quick{margin-inline:-10px}
+}
+@media(max-width:335px){
+[data-reader] #nav button:not(.swapMode){width:31px;min-width:31px}
+[data-reader] #nav .swapMode span{padding-inline:5px}
+#running{padding-right:3px}
+#drawer[open]{padding-left:16px;padding-right:16px}
+}
+@media screen{
+html[data-folio],html[data-folio] body{height:100%;overflow:hidden;overscroll-behavior:none}
+[data-folio] #header,[data-folio] #bottom,[data-folio] #tailnote,[data-folio] #gotoTop,[data-folio] #shareChapter,[data-folio] #ending{display:none}
+[data-folio] #reading{
+  --side:max(clamp(18px,5vw,48px),env(safe-area-inset-left),env(safe-area-inset-right));
+  --rail:clamp(42px,5.8vh,58px);
+  display:grid;grid-template-rows:var(--rail) minmax(0,1fr) var(--rail);
+  width:min(calc(100% - var(--side)*2),var(--measure));height:100vh;height:100dvh;margin:0 auto;
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+}
+[data-folio] #leaf{position:relative;overflow:hidden;overflow:clip;min-width:0;min-height:0;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
+[data-folio] #chapter{height:100%;width:100%;column-count:1;column-gap:48px;column-fill:auto}
+[data-folio] #chHead{padding:clamp(10px,3vh,35px) 0 clamp(15px,3.4vh,34px);break-inside:avoid}
+[data-folio] #chHead h2{font-size:clamp(24px,6.8vw,32px);letter-spacing:.06em}
+[data-folio] #chHead p{font-size:13px;margin-bottom:8px}
+[data-folio] #chHead small{font-size:12px;margin-top:9px}
+[data-folio] #text p{margin:0 0 .54em;orphans:2;widows:2;position:static}
+[data-folio] #text .break{margin:.65em 0;line-height:1.75;break-after:avoid}
+[data-folio] #text p.flagged:before{display:none}
+[data-folio] .folioOnly{display:flex;align-items:center;color:var(--muted);font:13px/1.45 var(--sans);min-width:0}
+[data-folio] #folioHead,[data-folio] #folioFoot{gap:4px;margin:0 -10px}
+.folioOnly button{min-width:40px;height:100%;touch-action:manipulation}
+.folioOnly svg{width:19px;height:19px}
+.folioOnly .smallBoat{color:var(--jade);justify-content:flex-start;padding-left:8px}
+.folioOnly .smallBoat svg{width:27px;height:22px}
+#folioTitle{margin-right:auto;min-width:0;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left}
+#folioHead .swapMode{font-size:13px}
+#pin svg{height:18px;width:18px}
+#pin[aria-pressed=true] svg{color:var(--red);fill:currentColor}
+#folioFoot button:first-child svg{transform:scaleX(-1)}
+#pageTrack{flex:1;min-width:15px}
+#pageTrack i{width:100%;height:2px;background:var(--stroke);overflow:hidden;border-radius:2px}
+#pageTrack b{display:block;width:100%;height:100%;background:var(--red);transform-origin:left}
+#counter{padding:0 8px;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.05em}
+#following{display:block;min-width:0;flex:1;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:var(--jade)}
+[data-folio] #colophon{justify-content:center;position:absolute;left:0;right:0;color:var(--red);gap:14px;font:15px var(--serif);letter-spacing:.13em;pointer-events:none}
+#colophon:before,#colophon:after{content:"";height:1px;width:28px;background:var(--stroke)}
+[data-folio] #notice{width:max-content;max-width:94vw;bottom:calc(env(safe-area-inset-bottom) + 56px);padding:10px 14px;letter-spacing:.02em}
+}
+@media screen and (max-height:485px){
+[data-folio] #reading{--rail:35px}
+[data-folio] #chHead{padding:4px 0 12px}
+[data-folio] #chHead p,[data-folio] #chHead small{display:none}
+[data-folio] #chHead h2{font-size:20px}
+[data-folio] #text p{margin-bottom:.25em;orphans:1;widows:1}
+}
+@media screen and (max-width:350px){
+#folioHead .swapMode{font-size:12px}
+[data-folio] #folioHead{gap:0}
+[data-folio] #reading{--side:max(15px,env(safe-area-inset-left),env(safe-area-inset-right))}
+.folioOnly button{min-width:36px}
+[data-folio] #notice{font-size:12px}
+}

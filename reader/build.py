@@ -31,7 +31,8 @@ def publish():
     data={**metadata,'chapters':chapters,'words':sum(c['words'] for c in chapters)}
     data["volumes"] = [{'first':n,'name':t,'label':'卷'+num(i+1) if n!=data.get("after") else '番外'} for i,(n,t) in enumerate(data['volumes'])]
     out=(ASSETS/'index.html').read_text(encoding='utf-8')
-    for k,v in {'STYLE':(ASSETS/'style.css').read_text(encoding='utf-8'),'SCRIPT':(ASSETS/'app.js').read_text(encoding='utf-8'),
+    script='\n'.join((ASSETS/f).read_text(encoding='utf-8') for f in ('folio.js','app.js'))
+    for k,v in {'STYLE':(ASSETS/'style.css').read_text(encoding='utf-8'),'SCRIPT':script,
                 'FONTLICENSE':(ASSETS/'OFL.txt').read_text(encoding='utf-8').replace('--','––'),
                 'TITLEFONT':filedata('title.woff','font/woff'),
                 'COVER':filedata('lake.webp','image/webp'),

@@ -29,6 +29,8 @@
 <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.1A9.2 9.2 0 0 1 10 3.1a9 9 0 1 0 10.9 11Z"/></symbol>
 <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M18 6l2-2M6 18l-2 2"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><path stroke-width="3.2" d="M4.5 12h.1m7.4 0h.1m7.4 0h.1"/></symbol>
 <symbol id="prev" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
 <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></symbol>
 <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V5M5 12l7-7 7 7M4 2h16"/></symbol>
@@ -64,11 +66,28 @@
 <footer><svg class="boat"><use href="#boat"/></svg>回风书舍</footer>
 </main>
 <main id="reading" hidden>
+<div id="folioHead" class="folioOnly">
+<button data-do="home" class="smallBoat" aria-label="返回书页"><svg aria-hidden="true"><use href="#boat"/></svg></button>
+<button data-do="toc" id="folioTitle" title="打开目录"></button>
+<button data-do="mode" class="swapMode" title="切换到上下滚动" aria-label="切换到上下滚动">滚动</button>
+<button data-do="pin" id="pin" aria-label="在本页加书签" aria-pressed="false"><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+<button data-do="menu" aria-label="阅读菜单" title="阅读菜单"><svg aria-hidden="true"><use href="#dots"/></svg></button>
+</div>
+<div id="leaf">
 <article id="chapter">
 <div id="chHead"></div>
 <div id="text"></div>
 <div id="ending"></div>
 </article>
+<div id="colophon" class="folioOnly" aria-hidden="true"></div>
+</div>
+<nav id="folioFoot" class="folioOnly" aria-label="翻页">
+<button data-do="backPage" aria-label="上一页" title="上一页"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+<button data-do="menu" id="pageTrack" aria-label="调整阅读进度"><i><b></b></i></button>
+<button id="following" data-do="advance"></button>
+<button data-do="menu" id="counter" aria-label="本章页码" aria-live="polite" aria-atomic="true"></button>
+<button data-do="forwardPage" aria-label="下一页" title="下一页"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+</nav>
 <nav id="bottom" aria-label="切换章节"></nav>
 <div id="tailnote"></div>
 <button id="shareChapter" data-do="share"><svg aria-hidden="true"><use href="#share"/></svg>分享本章</button>
