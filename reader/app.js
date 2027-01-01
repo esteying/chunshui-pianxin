@@ -72,7 +72,7 @@ function bar(){
   $('#running').textContent=here?current().label+'　'+current().title:'';
   $('#running').hidden=!here;
   $('#nav').innerHTML=btn('toc','目录','toc')+btn('marks','书签','bookmark')+btn('find','搜索','search')+
-    (here?btn('settings','排版','gear'):'')+btn('theme',dark?'日间模式':'夜间模式',dark?'sun':'moon','daynight',false);
+    (here?btn('settings','排版','gear'):btn('share','分享','share'))+btn('theme',dark?'日间模式':'夜间模式',dark?'sun':'moon','daynight',false);
 }
 const chan=(id,s,last)=>'<button class="chlink'+(last===id?' active" aria-current="location':'')+'" data-id="'+id+'"><small>'+chapters[id-1].label+'</small>'+escape(s)+(last===id?'<i>在读</i>':'')+'</button>';
 function volTitle(v){return '<h3>'+icon('flower')+'<span>'+v.label+'</span>'+v.name+'</h3>'}
@@ -198,7 +198,7 @@ addEventListener('hashchange',()=>{if(location.hash!==oldHash)fromUrl()});
 function open(kind){
   if(!drawer.open)remember();
   panelKind=kind;
-  $('#dialogTitle').textContent={toc:'章节目录',find:'搜索全书',marks:'我的书签',settings:'阅读排版'}[kind];
+  $('#dialogTitle').textContent={toc:'章节目录',find:'搜索全书',marks:'我的书签',settings:'阅读排版',share:'分享《'+data.title+'》'}[kind];
   panel.replaceChildren();tools.replaceChildren();
   if(kind==='toc'){
     const nv=here?current().v:chapters[(state.last?.id||1)-1].v;
@@ -210,6 +210,7 @@ function open(kind){
     }
     fill(vols.length===1?null:nv,false);
   }else if(kind==='marks')bookmarks();
+  else if(kind==='share')shareLinks();
   else if(kind==='find'){
     tools.innerHTML='<input class="field" id="query" maxlength="80" type="search" placeholder="输入人物、招式或原句" aria-label="搜索关键词" autocomplete="off"><div id="searchcount" role="status"></div>';
     const q=$('#query');q.value=searchTerm;q.oninput=()=>search(q.value);search(searchTerm);
@@ -218,6 +219,27 @@ function open(kind){
   panel.scrollTop=0;
   if(kind==='find'){$('#query').focus();$('#query').select()}
   if(kind==='toc'&&panel.querySelector('.active'))panel.scrollTop=Math.max(0,panel.querySelector('.active').offsetTop-panel.offsetTop-110);
+}
+function shareLinks(){
+  const base=$('link[rel="canonical"]').href;
+  const entries=here?[here,0]:[0,1];
+  const links=entries.map(id=>{
+    const c=chapters[id-1],url=base+(c?'#'+id:'');
+    const label=c?c.label+'　'+c.title:'全书首页';
+    return '<div class="share"><label for="link'+id+'">'+escape(label)+'</label><div><input id="link'+id+'" class="field" readonly value="'+escape(url)+'"><button data-copy="'+id+'" aria-label="复制'+escape(label)+'链接">复制</button></div></div>';
+  });
+  panel.innerHTML=links.join('')+'<p class="tip" id="copyMessage" role="status">公开链接只包含书页或章节，不含个人进度和书签。</p>';
+  panel.querySelectorAll('input').forEach(input=>input.onclick=()=>input.select());
+}
+async function copyLink(id){
+  const field=$('#link'+id),status=$('#copyMessage');
+  try {
+    await navigator.clipboard.writeText(field.value);
+    status.textContent='已复制'+(id==='0'?'全书':'章节')+'链接';
+  } catch(e) {
+    field.focus();field.select();
+    status.textContent='已选中网址，请长按或按复制快捷键。';
+  }
 }
 function search(value){
   searchTerm=value.trim();const t=searchTerm;
@@ -305,6 +327,7 @@ drawer.onclose=()=>{if(here){progress();remember()}};
 document.addEventListener('click',e=>{
   const el=e.target.closest('button');if(!el)return;
   const d=el.dataset;
+  if(d.copy!==undefined){copyLink(d.copy);return}
   if(d.id){
     const id=+d.id;
     let loc=d.p!==undefined?{id,p:+d.p}:null;
@@ -324,7 +347,7 @@ document.addEventListener('click',e=>{
     case 'theme':configure({theme:pref.theme==='night'?pref.day:'night'});break;
     case 'prev':if(here>1)route(here-1);break;
     case 'next':if(here<chapters.length)route(here+1);break;
-    case 'toc':case 'find':case 'marks':case 'settings':open(d.do);break;
+    case 'toc':case 'find':case 'marks':case 'settings':case 'share':open(d.do);break;
     case 'close':drawer.close();break;
     case 'smaller':configure({size:Math.max(15,pref.size-1)});break;
     case 'bigger':configure({size:Math.min(32,pref.size+1)});break;

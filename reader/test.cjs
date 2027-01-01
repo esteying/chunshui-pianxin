@@ -12,6 +12,11 @@ const assert=require('node:assert/strict');
     const state=async()=>p.evaluate(()=>JSON.parse(localStorage.getItem('springwater.reader.v1')));
     const next=async()=>p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(ok,140)))));
     const n=await p.locator('#index .chlink').count();
+    const shareUrl=await p.locator('link[rel="canonical"]').getAttribute('href');
+    await act('#nav [data-do=share]');
+    assert.equal(await p.inputValue('#link0'),shareUrl);
+    assert.equal(await p.inputValue('#link1'),shareUrl+'#1');
+    await act('[data-do=close]');
     await act('#start');
     assert.match(await p.locator('#text').innerText(),/游春山头一回/);
     await p.evaluate(()=>window.scrollTo(0,2876));await next();
@@ -39,6 +44,18 @@ const assert=require('node:assert/strict');
     if(n>15){
       await act('#nav [data-do=toc]');await p.selectOption('#tools select',{value:'-1'});await act('#panel [data-id="'+n+'"]');
       assert.equal((await state()).last.id,n);
+      await act('#shareChapter');
+      assert.equal(await p.inputValue('#link'+n),shareUrl+'#'+n);
+      assert.equal(await p.inputValue('#link0'),shareUrl);
+      await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+        writeText:async text=>{window.copied=text}
+      }}));
+      await act('[data-copy="'+n+'"]');
+      assert.equal(await p.evaluate(()=>window.copied),shareUrl+'#'+n);
+      await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
+      await act('[data-copy="0"]');
+      assert.match(await p.locator('#copyMessage').innerText(),/选中/);
+      await act('[data-do=close]');
       await act('#nav [data-do=marks]');await act('#panel [data-del]');assert.equal((await state()).marks.length,0);
     }
     console.log('reader verified',width,n,'chapters');await p.close();

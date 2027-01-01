@@ -80,6 +80,13 @@ footer{text-align:center;margin:65px 0 40px;font:21px/1.4 Brush,var(--serif);col
 #bottom button:last-child{background:var(--jade);color:var(--bg);border-color:var(--jade)}
 #bottom button:last-child:hover{opacity:.9}
 #tailnote{text-align:center;color:var(--muted);font:14px/1.8 var(--sans);margin:22px auto}
+#shareChapter{margin:0 auto;display:flex;min-height:40px;color:var(--jade);font-size:14px}
+.share{margin:0 0 16px}
+.share label{font:16px/1.65 var(--serif)}
+.share>div{display:flex;gap:8px;margin-top:7px}
+.share .field{min-width:0}
+.share button{padding:0 16px;border-radius:5px;background:var(--jade);color:var(--bg);white-space:nowrap}
+.share button:hover:enabled{color:var(--bg);opacity:.86}
 .float{position:fixed;bottom:32px;right:max(22px,(100vw - 1280px)/2);width:44px;height:44px;border-radius:50%;color:var(--jade);background:var(--white);border:1px solid var(--stroke)}
 #notice{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:58px;border-radius:6px;box-shadow:0 2px 18px #0002;background:var(--ink);color:var(--bg);padding:10px 18px;font-size:14px;max-width:90%;text-align:center;pointer-events:none;transition:opacity .25s;opacity:0}
 html:has(dialog[open]){overflow:hidden}
@@ -195,7 +202,7 @@ h1{font-size:clamp(48px,12.4vw,65px);margin:7px 0 4px}
 #nav svg{width:19px}
 .covercopy p{font-size:13px}
 .actions{top:347px}
-#brand{gap:3px}
+#brand{gap:3px;font-size:19px}
 #bottom{gap:6px}
 #bottom button{font-size:14px}
 .opt{padding:0 7px;min-width:36px}
@@ -208,7 +215,7 @@ dialog[open]{max-height:96vh;max-height:96dvh;padding-top:12px;padding-bottom:12
 #drawer:has(#ioMessage) .full{padding:5px}
 }
 @media print{
-#header,#gotoTop,#bottom,#tailnote,dialog,#notice{display:none!important}
+#header,#gotoTop,#bottom,#tailnote,#shareChapter,dialog,#notice{display:none!important}
 #text{font-size:13pt;line-height:1.75}
 #reading{width:100%;margin:0}
 body{background:white;color:black}
