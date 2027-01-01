@@ -12,7 +12,8 @@ const opts={isMobile:true,hasTouch:true,viewport:{width:390,height:844},deviceSc
 async function page(ctx){
   const p=await ctx.newPage();
   if(process.env.READER_FILE){
-    await p.route(url,r=>r.fulfill({path:process.env.READER_FILE,contentType:'text/html; charset=utf-8'}));
+    await p.route('**/*',r=>r.request().isNavigationRequest()&&r.request().url().split('#')[0]===url?
+      r.fulfill({path:process.env.READER_FILE,contentType:'text/html; charset=utf-8'}):r.abort());
   }
   p.setDefaultTimeout(4500);
   return p;
@@ -182,7 +183,9 @@ async function inspect(ctx){
   try{
     const ctx=await b.newContext(opts),errors=[];
     ctx.on('weberror',e=>errors.push(e.error().message));
-    if(process.env.READER_FILE)await ctx.setOffline(true);
+    // WebKit cancels offline navigation before Playwright can serve the
+    // local response. Its request router already rejects every other URL.
+    if(process.env.READER_FILE&&name==='chromium')await ctx.setOffline(true);
     if(!process.env.ONLY_LAYOUT)await flow(ctx);
     if(!process.env.ONLY_FLOW)await inspect(ctx);
     assert.deepEqual(errors,[]);
